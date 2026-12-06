@@ -1,0 +1,14 @@
+[Unit]
+Description=Linux Mint 22.3 Automated System Maintenance Service
+After=network-online.target
+Wants=network-online.target
+ConditionACPower=true
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/mint-maintenance.sh
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=mint-maintenance
+TimeoutStartSec=1800
+

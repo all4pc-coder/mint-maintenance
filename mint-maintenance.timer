@@ -1,0 +1,14 @@
+[Unit]
+Description=Weekly Linux Mint System Maintenance Timer
+
+[Timer]
+# Scheduled to run every Sunday at 14:00 (2:00 PM)
+OnCalendar=Sun *-*-* 14:00:00
+# Run immediately upon boot if scheduled event was missed while offline
+Persistent=true
+# Add randomized delay up to 15 minutes to avoid I/O bottlenecks
+RandomizedDelaySec=900
+
+[Install]
+WantedBy=timers.target
+
