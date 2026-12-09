@@ -1,5 +1,5 @@
 # Automated Linux Mint System Maintenance (`systemd` + `bash`)
-
+[![ShellCheck Lint](https://github.com/all4pc-coder/mint-maintenance/actions/workflows/lint.yml/badge.svg)](https://github.com/all4pc-coder/mint-maintenance/actions/workflows/lint.yml)
 A self-contained, production-hardened system maintenance and hygiene utility for Linux Mint. Designed to run unattended via weekly `systemd` timers or on demand from the command line, complete with a non-destructive `--dry-run` simulation mode, concurrency locking, and self-pruning logs.
 
 ---
