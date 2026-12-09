@@ -105,7 +105,7 @@ log() {
     fi
 }
 
-# shellcheck disable=SC2317
+# shellcheck disable=SC2317,SC2329
 error_handler() {
     local exit_code="$?"
     local line_number="$1"
