@@ -1,6 +1,6 @@
-# Automated Linux Mint System Maintenance (`systemd` + `bash`)
-[![ShellCheck Lint](https://github.com/all4pc-coder/mint-maintenance/actions/workflows/lint.yml/badge.svg)](https://github.com/all4pc-coder/mint-maintenance/actions/workflows/lint.yml)
-A self-contained, production-hardened system maintenance and hygiene utility for Linux Mint. Designed to run unattended via weekly `systemd` timers or on demand from the command line, complete with a non-destructive `--dry-run` simulation mode, concurrency locking, and self-pruning logs.
+# Automated Linux Mint 22.3 System Maintenance (`systemd` + `bash`) [![ShellCheck Lint](https://github.com/all4pc-coder/mint-maintenance/actions/workflows/lint.yml/badge.svg)](https://github.com/all4pc-coder/mint-maintenance/actions/workflows/lint.yml)
+
+A self-contained, production-hardened system maintenance and hygiene utility for Linux Mint 22.3. Designed to run unattended via weekly `systemd` timers or on demand from the command line, complete with a non-destructive `--dry-run` simulation mode, concurrency locking, and self-pruning logs.
 
 ---
 
@@ -41,7 +41,7 @@ sudo ./deploy_mint_maintenance.sh
 The installer automatically:
 
 1. Verifies all required files exist in the repository directory.
-2. Validates Bash syntax (`bash -n`) before copying.
+2. Validates Bash syntax (`bash -n`) and shellchecks before copying.
 3. Installs `mint-maintenance.sh` to `/usr/local/bin/` (`chmod 755`).
 4. Executes a mandatory `--dry-run` pre-check before touching `systemd` units.
 5. Installs `.service` and `.timer` units to `/etc/systemd/system/` (`chmod 644`), reloads `systemd`, and enables the weekly timer.

@@ -44,7 +44,7 @@ fi
 echo "All required deployment files located."
 
 # 3. Pre-flight Bash syntax check before overwriting /usr/local/bin
-if ! bash -n mint-maintenance.sh; then
+if ! bash -n mint-maintenance.sh && shellcheck mint-maintenance.sh; then
     echo "[ERROR] Bash syntax check failed for mint-maintenance.sh Deployment aborted."
     exit 1
 fi
@@ -97,4 +97,3 @@ echo "  - Check schedule status:  sudo systemctl status mint-maintenance.timer"
 echo "  - Inspect log journal:    sudo journalctl -u mint-maintenance.service -e --no-pager"
 echo "  - View log file output:   sudo cat /var/log/mint-maintenance.log"
 echo "====================================================================================="
-
