@@ -6,13 +6,15 @@ A self-contained, production-hardened system maintenance and hygiene utility for
 
 ## Features
 
+- **Resilient Connectivity & Log Pruning:** Verifies network reachability using ICMP and raw DNS resolution (`getent hosts ubuntu.com`).
 - **Full Package & Flatpak Updates:** Refreshes APT metadata, applies non-interactive `dist-upgrade` and Mint Update Manager policy rules (`mintupdate-cli`), updates Flatpak applications, and removes unused runtimes.
 - **Deep Cache & Residual Cleanup:** Purges orphaned dependencies (`autoremove --purge`), clears obsolete `.deb` archives (`autoclean` / `clean`), and strips residual configuration files (`rc` status).
 - **Multi-User Trash & Thumbnail Hygiene:** Empties Trash bins (including hidden dotfiles) and prunes thumbnail cache files older than 30 days across `root` and standard user accounts (`UID >= 1000`).
 - **Journal & SSD Optimization:** Vacuums `systemd` journal logs (retaining up to 7 days / 150 MB) and executes `fstrim` across supported mounted volumes.
+- **Strict Pre-Flight Linting:** `deploy-mint-maintenance.sh` verifies both Bash syntax (`bash -n`) and static analysis (`shellcheck`) before installing any script to `/usr/local/bin/`.
 - **Safe Dry-Run Simulation (`--dry-run`):** Previews every maintenance step without modifying packages, caches, or log files.
 - **Laptop & Concurrency Aware:** Uses `flock` process locking, waits gracefully on `dpkg` locks, skips scheduled runs when running on battery power (`ConditionACPower=true`), and checks whether a system reboot is required.
-- **Self-Maintaining Logs:** Writes timestamped output to `/var/log/mint-maintenance.log` and `journald`, automatically trimming the log file when it exceeds **1,000 lines**.
+- **Self-Maintaining Logs:** Writes timestamped output to `/var/log/mint-maintenance.log` and `journald`, automatically prunes `/var/log/mint-maintenance.log` in-place once it exceeds 1,000 lines while preserving `0640` permissions.
 
 ---
 

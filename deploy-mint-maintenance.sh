@@ -43,12 +43,12 @@ fi
 
 echo "All required deployment files located."
 
-# 3. Pre-flight Bash syntax check before overwriting /usr/local/bin
-if ! bash -n mint-maintenance.sh && shellcheck mint-maintenance.sh; then
-    echo "[ERROR] Bash syntax check failed for mint-maintenance.sh Deployment aborted."
+# 3. Pre-flight Bash syntax and shellcheck before overwriting /usr/local/bin
+if ! { bash -n mint-maintenance.sh && shellcheck mint-maintenance.sh; }; then
+    echo "[ERROR] Bash syntax or shellcheck failed for the script. Deployment aborted."
     exit 1
 fi
-echo "Bash syntax check passed."
+echo "Bash syntax and shellcheck passed."
 
 # 4. Copy executable script to /usr/local/bin
 echo "Installing mint-maintenance.sh to /usr/local/bin/..."

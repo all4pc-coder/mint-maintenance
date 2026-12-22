@@ -144,7 +144,7 @@ fi
 # 5. Network Connectivity Verification
 # ------------------------------------------------------------------------------
 log "INFO" "Verifying Internet connectivity to update repositories..."
-if ! ping -c 1 -W 5 1.1.1.1 >/dev/null 2>&1 && ! ping -c 1 -W 5 8.8.8.8 >/dev/null 2>&1 && ! getent hosts https://ubuntu.com >/dev/null 2>&1; then
+if ! ping -c 1 -W 5 1.1.1.1 >/dev/null 2>&1 && ! ping -c 1 -W 5 8.8.8.8 >/dev/null 2>&1 && ! getent hosts ubuntu.com >/dev/null 2>&1; then
     log "WARN" "Network connectivity check failed. Repository update might fail or be partial."
 else
     log "INFO" "Network connection confirmed."
@@ -186,7 +186,7 @@ if command -v flatpak >/dev/null 2>&1; then
         flatpak remote-ls --updates 2>&1 || log "INFO" "No Flatpak updates pending or remote unreachable."
 
         log "INFO" "[SIMULATION] Checking unused Flatpak runtimes..."
-        echo "n" | flatpak uninstall --unused 2>&1 || log "INFO" "No unused Flatpak runtimes found."
+        flatpak uninstall --unused < /dev/null >/dev/null 2>&1 || log "INFO" "No unused Flatpak runtimes found."
     else
         log "INFO" "Updating Flatpak applications and runtimes..."
         flatpak update -y | tee -a "${LOG_FILE}" || log "WARN" "Flatpak update encountered warnings."
@@ -327,11 +327,13 @@ if [[ "${DRY_RUN}" -eq 0 && -f "${LOG_FILE}" ]]; then
         if [[ "${TOTAL_LINES}" -gt "${MAX_LOG_LINES}" ]]; then
             TRUNCATED_LINES=$((TOTAL_LINES - MAX_LOG_LINES))
 log "INFO" "[LOG_TRUNCATION] Log file ${LOG_FILE} (${TOTAL_LINES} lines) exceeds ${MAX_LOG_LINES} line threshold. Pruning ${TRUNCATED_LINES} oldest lines."
-TMP_LOG="$(mktemp)"
-tail -n "${MAX_LOG_LINES}" "${LOG_FILE}" > "${TMP_LOG}" && cp "${TMP_LOG}" "${LOG_FILE}"
-rm -f "${TMP_LOG}"
-chmod 640 "${LOG_FILE}"
-fi
+            TMP_LOG="$(mktemp)"
+                if tail -n "${MAX_LOG_LINES}" "${LOG_FILE}" > "${TMP_LOG}" && [ -s "${TMP_LOG}" ]; then
+                    cp "${TMP_LOG}" "${LOG_FILE}"
+                fi
+            rm -f "${TMP_LOG}"
+            chmod 640 "${LOG_FILE}"
+        fi
 fi
 if [[ "${DRY_RUN}" -eq 1 ]]; then
 log "INFO" "======================================================================"
