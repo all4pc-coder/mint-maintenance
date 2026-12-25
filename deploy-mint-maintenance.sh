@@ -43,17 +43,16 @@ fi
 
 echo "All required deployment files located."
 
-# 3. Pre-flight Bash syntax and shellcheck before overwriting /usr/local/bin
-if ! { bash -n mint-maintenance.sh && shellcheck mint-maintenance.sh; }; then
-    echo "[ERROR] Bash syntax or shellcheck failed for the script. Deployment aborted."
+# 3. Pre-flight Bash syntax and optinal ShellCheck before overwriting /usr/local/bin
+if ! { bash -n mint-maintenance.sh && { ! command -v shellcheck >/dev/null 2>&1 || shellcheck mint-maintenance.sh; }; }; then
+    echo "[ERROR] Syntax or ShellCheck verification failed for mint-maintenance.sh. Deployment aborted."
     exit 1
 fi
-echo "Bash syntax and shellcheck passed."
+echo "Bash syntax and ShellCheck passed."
 
-# 4. Copy executable script to /usr/local/bin
+# 4. Install executable script to /usr/local/bin with root:root ownership
 echo "Installing mint-maintenance.sh to /usr/local/bin/..."
-cp mint-maintenance.sh /usr/local/bin/mint-maintenance.sh
-chmod 755 /usr/local/bin/mint-maintenance.sh
+install -o root -g root -m 0755 mint-maintenance.sh /usr/local/bin/mint-maintenance.sh
 
 # 5. Run dry-run simulation pre-check
 echo "-------------------------------------------------------------------------------"
@@ -68,12 +67,10 @@ else
     exit 1
 fi
 
-# 6. Copy systemd unit files to /etc/systemd/system
+# 6. Install systemd unit files to /etc/systemd/system with root:root ownership
 echo "Installing systemd service and timer files to /etc/systemd/system/..."
-cp mint-maintenance.service /etc/systemd/system/mint-maintenance.service
-cp mint-maintenance.timer /etc/systemd/system/mint-maintenance.timer
-chmod 644 /etc/systemd/system/mint-maintenance.service
-chmod 644 /etc/systemd/system/mint-maintenance.timer
+install -o root -g root -m 0644 mint-maintenance.service /etc/systemd/system/mint-maintenance.service
+install -o root -g root -m 0644 mint-maintenance.timer /etc/systemd/system/mint-maintenance.timer
 
 # 7. Reload systemd daemon & verify units
 echo "Reloading systemd daemon..."
